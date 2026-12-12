@@ -1,0 +1,334 @@
+:root {
+  color-scheme: dark;
+  --bg: #101114;
+  --panel: #1a1b20;
+  --text: #f4f1ea;
+  --muted: #aaa7a0;
+  --accent: #d8b4fe;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      circle at top left,
+      rgba(216, 180, 254, 0.12),
+      transparent 30rem
+    ),
+    var(--bg);
+  color: var(--text);
+  font-family: Inter, "Microsoft YaHei", sans-serif;
+}
+
+main {
+  width: min(900px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 48px 0 64px;
+}
+
+h1 {
+  margin: 0 0 32px;
+  font-size: clamp(2rem, 7vw, 4.5rem);
+  letter-spacing: -0.06em;
+}
+
+section {
+  margin-top: 36px;
+}
+
+h2 {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+}
+
+/* =================================
+   列表布局
+================================= */
+
+ul {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: rgba(26, 27, 32, 0.86);
+  transition: background 0.2s ease;
+}
+
+li:hover {
+  background: rgba(40, 41, 48, 0.95);
+}
+
+/* =================================
+   人物头像及悬停放大
+================================= */
+
+.model-avatar {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-right: 14px;
+  flex-shrink: 0;
+  cursor: zoom-in;
+  background: #303039;
+  position: relative;
+  z-index: 1;
+  transition: transform 0.3s ease;
+}
+
+.model-avatar:hover {
+  transform: scale(1.8);
+  position: relative;
+  z-index: 10;
+}
+
+/* =================================
+   人物信息
+================================= */
+
+.model-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-width: 0;
+}
+
+.model-info strong {
+  color: var(--text);
+}
+
+.model-info .detail {
+  color: var(--muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+/* =================================
+   国家分类筛选按钮
+================================= */
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.filter-btn {
+  padding: 9px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #17131d;
+  font-weight: 600;
+}
+
+/* 隐藏分类 */
+section[hidden],
+li[hidden] {
+  display: none !important;
+}
+
+/* =================================
+   收藏按钮
+================================= */
+
+.favorite-btn {
+  margin-left: auto;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #777780;
+  font-size: 25px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.favorite-btn:hover {
+  background: rgba(216, 180, 254, 0.12);
+  transform: scale(1.12);
+}
+
+.favorite-btn.active {
+  color: #f5c451;
+}
+
+.favorite-btn.active:hover {
+  color: #ffda78;
+}
+
+.favorite-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* =================================
+   收藏为空时显示的提示
+================================= */
+
+#emptyFavorites {
+  text-align: center;
+  padding: 70px 20px;
+  color: #777;
+}
+
+#emptyFavorites .empty-icon {
+  font-size: 60px;
+  color: #f5b942;
+  margin-bottom: 15px;
+}
+
+#emptyFavorites h2 {
+  font-size: 22px;
+  color: #444;
+  margin-bottom: 10px;
+}
+
+#emptyFavorites p {
+  font-size: 14px;
+  color: #999;
+}
+
+/* =================================
+   列表 / 图片墙切换按钮
+================================= */
+
+.view-switch {
+  display: flex;
+  gap: 5px;
+  width: fit-content;
+  margin: 12px 0 20px auto;
+  padding: 4px;
+  background: #000;
+  border-radius: 8px;
+}
+
+.view-btn {
+  min-width: 40px;
+  padding: 7px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.view-btn.active {
+  background: #333;
+  color: #fff;
+  box-shadow: 0 1px 4px rgb(255 255 255 / 12%);
+}
+
+/* =================================
+   图片墙模式
+================================= */
+
+/* 人物列表变成网格 */
+main.grid-view section ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 15px;
+}
+
+/* 每个人物变成独立卡片 */
+main.grid-view section li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #333;
+  border-radius: 10px;
+  background: #000;
+  color: #fff;
+  text-align: center;
+}
+
+/* 图片墙中的头像 */
+main.grid-view .model-avatar {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: zoom-in;
+}
+
+/* 图片墙中的人物信息 */
+main.grid-view .model-info {
+  width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+  align-items: center;
+}
+
+/* 图片墙中的收藏按钮 */
+main.grid-view .favorite-btn {
+  margin-top: 5px;
+}
+
+/* 没有头像的人物 */
+main.grid-view section li:not(:has(.model-avatar)) {
+  justify-content: center;
+  min-height: 100px;
+}
+
+/* =================================
+   手机屏幕适配
+================================= */
+
+@media (max-width: 600px) {
+  main.grid-view section ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  main.grid-view .model-avatar {
+    height: 150px;
+  }
+}
